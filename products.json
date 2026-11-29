@@ -1,41 +1,242 @@
+
 [
   {
-    "id": "fan-card-vip",
-    "name": "VIP Fan Card",
+    "id": "fan-platinum",
+    "name": "Platinum Digital Fan Card",
     "category": "Fan Cards",
-    "price": 35,
+    "price": 500,
     "currency": "USD",
-    "description": "Collectible fan membership card. Personalization and fulfilment details confirmed after ordering.",
+    "description": "A premium digital collectible featuring exclusive fan artwork and a personalized digital certificate.",
     "image": "",
     "active": true
   },
   {
-    "id": "golf-look-01",
-    "name": "Pre-owned Golf Outfit",
+    "id": "fan-gold",
+    "name": "Gold Digital Fan Card",
+    "category": "Fan Cards",
+    "price": 750,
+    "currency": "USD",
+    "description": "An upgraded digital collectible with premium artwork and a personalized greeting.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "fan-diamond",
+    "name": "Diamond Digital Fan Card",
+    "category": "Fan Cards",
+    "price": 1000,
+    "currency": "USD",
+    "description": "A limited-style digital collectible with a personalized digital certificate and premium artwork.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "fan-royal",
+    "name": "Royal Collector Card",
+    "category": "Fan Cards",
+    "price": 1500,
+    "currency": "USD",
+    "description": "An exclusive collector edition with bespoke digital artwork and priority fulfilment.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "fan-elite",
+    "name": "Elite Collector Edition",
+    "category": "Fan Cards",
+    "price": 2500,
+    "currency": "USD",
+    "description": "The premium digital collector edition with customized artwork and a numbered digital certificate.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "panties-pink",
+    "name": "Pink Lace G-String",
+    "category": "My Worn Panties",
+    "price": 150,
+    "currency": "USD",
+    "description": "Pink lace intimate apparel. Individual item condition and provenance confirmed before purchase.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "panties-black",
+    "name": "Black Lace G-String",
+    "category": "My Worn Panties",
+    "price": 175,
+    "currency": "USD",
+    "description": "Black lace intimate apparel with delicate detailing. See item-specific condition information.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "panties-red",
+    "name": "Red Lace G-String",
+    "category": "My Worn Panties",
+    "price": 200,
+    "currency": "USD",
+    "description": "Red lace intimate apparel, individually listed with condition details.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "panties-white",
+    "name": "White Lace G-String",
+    "category": "My Worn Panties",
+    "price": 180,
+    "currency": "USD",
+    "description": "White lace intimate apparel. Condition and shipping eligibility confirmed before dispatch.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "bra-black",
+    "name": "Black Lace Bra",
+    "category": "My Worn Bra",
+    "price": 200,
+    "currency": "USD",
+    "description": "Black lace intimate apparel with detailed product and condition information.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "bra-red",
+    "name": "Red Lace Bra",
+    "category": "My Worn Bra",
+    "price": 225,
+    "currency": "USD",
+    "description": "Red lace intimate apparel, individually listed with size and condition details.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "bra-pink",
+    "name": "Pink Lace Bra",
+    "category": "My Worn Bra",
+    "price": 210,
+    "currency": "USD",
+    "description": "Pink lace intimate apparel with item-specific sizing and condition details.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "bra-white",
+    "name": "White Lace Bra",
+    "category": "My Worn Bra",
+    "price": 190,
+    "currency": "USD",
+    "description": "White lace intimate apparel. Product condition and measurements confirmed before purchase.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "golf-set",
+    "name": "Premium Golf Club Set",
+    "category": "Golf Equipment",
+    "price": 650,
+    "currency": "USD",
+    "description": "A premium golf club collection. Brand, model, condition and included clubs confirmed before purchase.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "golf-bag",
+    "name": "Luxury Golf Bag",
+    "category": "Golf Equipment",
+    "price": 250,
+    "currency": "USD",
+    "description": "A stylish golf bag with practical storage compartments. Condition confirmed before dispatch.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "golf-balls",
+    "name": "Premium Golf Balls",
+    "category": "Golf Equipment",
+    "price": 60,
+    "currency": "USD",
+    "description": "Golf ball collection for practice and recreational play.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "golf-gloves",
+    "name": "Golf Gloves",
+    "category": "Golf Equipment",
+    "price": 45,
+    "currency": "USD",
+    "description": "Golf gloves designed for comfort and grip.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "golf-rangefinder",
+    "name": "Golf Rangefinder",
+    "category": "Golf Equipment",
+    "price": 180,
+    "currency": "USD",
+    "description": "Golf distance-measuring accessory. Brand and functionality confirmed before dispatch.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "golf-putter",
+    "name": "Premium Golf Putter",
+    "category": "Golf Equipment",
+    "price": 220,
+    "currency": "USD",
+    "description": "A premium putting club. Model and condition confirmed before purchase.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "wardrobe-pink",
+    "name": "Pink Golf Outfit",
+    "category": "Golf Wardrobe",
+    "price": 120,
+    "currency": "USD",
+    "description": "Pre-owned women's golf outfit. Size, measurements and condition confirmed before purchase.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "wardrobe-dress",
+    "name": "White Golf Dress",
+    "category": "Golf Wardrobe",
+    "price": 150,
+    "currency": "USD",
+    "description": "Pre-owned women's golf dress. Condition and measurements confirmed before dispatch.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "wardrobe-top",
+    "name": "Performance Golf Top",
     "category": "Golf Wardrobe",
     "price": 85,
     "currency": "USD",
-    "description": "Pre-owned golf clothing. Condition, size and measurements should be confirmed before purchase.",
+    "description": "Pre-owned women's golf top. Size and condition details available.",
     "image": "",
     "active": true
   },
   {
-    "id": "golf-cap-01",
-    "name": "Golf Cap",
+    "id": "wardrobe-skort",
+    "name": "Pleated Golf Skort",
     "category": "Golf Wardrobe",
-    "price": 28,
+    "price": 75,
     "currency": "USD",
-    "description": "Pre-owned golf accessory. Condition and measurements confirmed before dispatch.",
+    "description": "Pre-owned pleated golf skort. Measurements and condition confirmed before purchase.",
     "image": "",
     "active": true
   },
   {
-    "id": "personal-collection-01",
-    "name": "Personal Collection Item",
-    "category": "Personal Collection",
-    "price": 60,
+    "id": "wardrobe-premium",
+    "name": "Premium Golf Outfit",
+    "category": "Golf Wardrobe",
+    "price": 200,
     "currency": "USD",
-    "description": "Individually listed personal merchandise. See item-specific details and applicable shipping restrictions before purchase.",
+    "description": "A premium pre-owned women's golf outfit. Exact pieces, sizing and condition confirmed before dispatch.",
     "image": "",
     "active": true
   }
