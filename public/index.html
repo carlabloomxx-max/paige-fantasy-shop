@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>Paige Spiranac Fantasy Shop</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">PAIGE SPIRANAC <span>FANTASY SHOP</span></a><nav><a href="#shop">Shop</a><a href="#about">About</a><button class="cart-button" id="cart-open">Bag <b id="cart-count">0</b></button></nav></header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">THE EXCLUSIVE COLLECTION</p><h1>A little closer<br><em>to the game.</em></h1><p>Collectible fan cards, golf wardrobe finds and selected personal merchandise.</p><a class="gold-button" href="#shop">Explore the shop</a></div>
+  <div class="hero-art"><div class="hero-frame"><span>LIMITED<br>COLLECTION</span><div class="ornament">✦</div><small>FAN · STYLE · GOLF</small></div></div>
+</section>
+<section class="intro" id="about"><p class="eyebrow">CURATED FOR THE FANS</p><h2>More than merchandise.</h2><p>Discover collectible keepsakes and selected pieces from the golf wardrobe. Product availability, condition and shipping details are shown on each listing.</p></section>
+<section class="shop-section" id="shop"><div class="section-head"><div><p class="eyebrow">THE BOUTIQUE</p><h2>Shop the collection</h2></div><div class="filters" id="filters"></div></div><div class="product-grid" id="products"><p class="muted">Loading collection…</p></div></section>
+<section class="shipping"><div><p class="eyebrow">WORLDWIDE DELIVERY</p><h2>From our collection<br>to your doorstep.</h2></div><p>International shipping is available where permitted. Shipping cost, delivery estimates and any customs duties will be confirmed before dispatch.</p></section>
+</main>
+<footer><div class="brand">PAIGE SPIRANAC <span>FANTASY SHOP</span></div><p>© <span id="year"></span> Fantasy Shop. All rights reserved.</p><p class="fine">Use of names, images and personal-ownership claims requires valid authorization. Product availability and destination restrictions apply.</p><a href="/admin.html">Admin</a></footer>
+<div class="drawer-backdrop" id="backdrop"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h2>Your bag</h2><button id="cart-close" class="icon-button">✕</button></div><div id="cart-items"></div><div class="drawer-bottom"><div class="total"><span>Subtotal</span><b id="subtotal">$0.00</b></div><button class="gold-button full" id="checkout-open">Continue to checkout</button></div></aside>
+<div class="modal-backdrop" id="checkout-modal"><section class="modal"><button class="icon-button modal-close" id="checkout-close">✕</button><p class="eyebrow">SECURE ORDER REQUEST</p><h2>Checkout</h2><form id="checkout-form">
+<div class="form-grid"><label>Full name<input name="name" required maxlength="100"></label><label>Email<input name="email" type="email" required maxlength="160"></label><label class="wide">Street address<input name="address" required maxlength="300"></label><label>City<input name="city" maxlength="100"></label><label>Postal code<input name="postalCode" maxlength="40"></label><label class="wide">Country<input name="country" required maxlength="100"></label></div>
+<label>Payment method<select name="paymentMethod" required><option value="">Choose payment method</option><option>PayPal</option><option>Cash App</option><option>Zelle</option><option>Bitcoin (BTC)</option><option>USDT (TRC20)</option><option>USDT (ERC20)</option></select></label>
+<p class="fine">For PayPal, Cash App and Zelle, you'll be redirected to Telegram with your order reference. For crypto, wallet instructions will be shown after placing your order. Orders remain pending until payment is verified.</p>
+<button class="gold-button full" type="submit" id="place-order">Place order</button><p id="checkout-error" class="error"></p></form><div id="payment-result" hidden></div></section></div>
+<script src="/app.js"></script>
+</body></html>
