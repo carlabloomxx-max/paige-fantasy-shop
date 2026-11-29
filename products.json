@@ -1,0 +1,42 @@
+[
+  {
+    "id": "fan-card-vip",
+    "name": "VIP Fan Card",
+    "category": "Fan Cards",
+    "price": 35,
+    "currency": "USD",
+    "description": "Collectible fan membership card. Personalization and fulfilment details confirmed after ordering.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "golf-look-01",
+    "name": "Pre-owned Golf Outfit",
+    "category": "Golf Wardrobe",
+    "price": 85,
+    "currency": "USD",
+    "description": "Pre-owned golf clothing. Condition, size and measurements should be confirmed before purchase.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "golf-cap-01",
+    "name": "Golf Cap",
+    "category": "Golf Wardrobe",
+    "price": 28,
+    "currency": "USD",
+    "description": "Pre-owned golf accessory. Condition and measurements confirmed before dispatch.",
+    "image": "",
+    "active": true
+  },
+  {
+    "id": "personal-collection-01",
+    "name": "Personal Collection Item",
+    "category": "Personal Collection",
+    "price": 60,
+    "currency": "USD",
+    "description": "Individually listed personal merchandise. See item-specific details and applicable shipping restrictions before purchase.",
+    "image": "",
+    "active": true
+  }
+]
