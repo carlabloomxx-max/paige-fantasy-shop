@@ -9,6 +9,7 @@ const WALLETS = {
 
 let products = [];
 let cart = [];
+const galleryIndexes = new Map();
 
 const $ = s => document.querySelector(s);
 
@@ -25,6 +26,28 @@ const sections = {
   "Adult Lifestyle": "adult-lifestyle",
   "Golf Wardrobe": "golf-wardrobe"
 };
+
+// Only these two categories receive image slideshows.
+const SLIDESHOW_CATEGORIES = [
+  "Men's Collection",
+  "Adult Lifestyle"
+];
+
+function getProductImages(p) {
+  const multiple = Array.isArray(p.images)
+    ? p.images
+    : Array.isArray(p.gallery)
+      ? p.gallery
+      : [];
+
+  const images = multiple
+    .filter(src => typeof src === "string" && src.trim())
+    .map(src => src.trim());
+
+  if (images.length) return [...new Set(images)];
+
+  return p.image ? [p.image] : [];
+}
 
 async function loadProducts() {
   try {
@@ -61,6 +84,8 @@ async function loadProducts() {
 }
 
 function renderProducts() {
+  galleryIndexes.clear();
+
   Object.entries(sections).forEach(([category, elementId]) => {
     const container = document.getElementById(elementId);
 
@@ -71,35 +96,250 @@ function renderProducts() {
     );
 
     container.innerHTML = items.length
-      ? items.map(p => `
-        <article class="product-card">
-          <div class="product-image">
-            ${p.image
-              ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">`
-              : "✦"}
-          </div>
+      ? items.map(p => {
+          const useSlideshow =
+            SLIDESHOW_CATEGORIES.includes(p.category);
 
-          <div class="product-info">
-            <small>${esc(p.category)}</small>
-            <h3>${esc(p.name)}</h3>
-            <p>${esc(p.description)}</p>
+          const images = getProductImages(p);
 
-            <div class="product-buy">
-              <b>${money(Number(p.price))}</b>
+          if (useSlideshow) {
+            galleryIndexes.set(p.id, 0);
 
-              <button class="add-button" data-add="${esc(p.id)}">
-                ADD TO BAG
-              </button>
-            </div>
-          </div>
-        </article>
-      `).join("")
+            return `
+              <article class="product-card">
+
+                <div class="product-image"
+                  data-gallery="${esc(p.id)}"
+                  style="position:relative;overflow:hidden;">
+
+                  ${images.length
+                    ? `
+                      <img
+                        data-gallery-image="${esc(p.id)}"
+                        src="${esc(images[0])}"
+                        alt="${esc(p.name)}"
+                        style="width:100%;height:100%;object-fit:cover;">
+                    `
+                    : `
+                      <div
+                        style="width:100%;height:100%;min-height:180px;
+                        display:flex;align-items:center;justify-content:center;
+                        font-size:42px;">
+                        ✦
+                      </div>
+                    `
+                  }
+
+                  ${images.length > 1 ? `
+                    <button
+                      type="button"
+                      data-slide-prev="${esc(p.id)}"
+                      aria-label="Previous image"
+                      style="position:absolute;left:10px;top:50%;
+                      transform:translateY(-50%);border:0;
+                      border-radius:50%;width:34px;height:34px;
+                      background:rgba(0,0,0,.7);color:white;
+                      font-size:22px;cursor:pointer;">
+                      ‹
+                    </button>
+
+                    <button
+                      type="button"
+                      data-slide-next="${esc(p.id)}"
+                      aria-label="Next image"
+                      style="position:absolute;right:10px;top:50%;
+                      transform:translateY(-50%);border:0;
+                      border-radius:50%;width:34px;height:34px;
+                      background:rgba(0,0,0,.7);color:white;
+                      font-size:22px;cursor:pointer;">
+                      ›
+                    </button>
+
+                    <div
+                      data-gallery-count="${esc(p.id)}"
+                      style="position:absolute;right:10px;bottom:10px;
+                      background:rgba(0,0,0,.7);color:white;
+                      padding:4px 9px;border-radius:20px;
+                      font-size:11px;">
+                      1 / ${images.length}
+                    </div>
+                  ` : ""}
+
+                </div>
+
+                ${images.length > 1 ? `
+                  <div
+                    data-gallery-dots="${esc(p.id)}"
+                    style="display:flex;justify-content:center;
+                    align-items:center;gap:7px;padding:10px 0;">
+
+                    ${images.map((src, index) => `
+                      <button
+                        type="button"
+                        data-slide-to="${index}"
+                        data-slide-product="${esc(p.id)}"
+                        aria-label="View image ${index + 1}"
+                        style="width:8px;height:8px;padding:0;
+                        border:0;border-radius:50%;
+                        background:${index === 0 ? "#c8a45d" : "#888"};
+                        cursor:pointer;">
+                      </button>
+                    `).join("")}
+
+                  </div>
+                ` : ""}
+
+                <div class="product-info">
+                  <small>${esc(p.category)}</small>
+                  <h3>${esc(p.name)}</h3>
+                  <p>${esc(p.description)}</p>
+
+                  <div class="product-buy">
+                    <b>${money(Number(p.price))}</b>
+
+                    <button class="add-button"
+                      data-add="${esc(p.id)}">
+                      ADD TO BAG
+                    </button>
+                  </div>
+                </div>
+
+              </article>
+            `;
+          }
+
+          // All other categories retain their original single-image cards.
+          return `
+            <article class="product-card">
+              <div class="product-image">
+                ${p.image
+                  ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">`
+                  : "✦"}
+              </div>
+
+              <div class="product-info">
+                <small>${esc(p.category)}</small>
+                <h3>${esc(p.name)}</h3>
+                <p>${esc(p.description)}</p>
+
+                <div class="product-buy">
+                  <b>${money(Number(p.price))}</b>
+
+                  <button class="add-button" data-add="${esc(p.id)}">
+                    ADD TO BAG
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("")
       : "<p class='muted'>New arrivals coming soon.</p>";
 
+    // Add-to-bag buttons.
     container.querySelectorAll("[data-add]").forEach(button => {
       button.onclick = () => addToCart(button.dataset.add);
     });
+
+    // Previous-image buttons.
+    container.querySelectorAll("[data-slide-prev]").forEach(button => {
+      button.onclick = () => {
+        changeSlide(button.dataset.slidePrev, -1);
+      };
+    });
+
+    // Next-image buttons.
+    container.querySelectorAll("[data-slide-next]").forEach(button => {
+      button.onclick = () => {
+        changeSlide(button.dataset.slideNext, 1);
+      };
+    });
+
+    // Individual image dots.
+    container.querySelectorAll("[data-slide-to]").forEach(button => {
+      button.onclick = () => {
+        const id = button.dataset.slideProduct;
+        const index = Number(button.dataset.slideTo);
+        showSlide(id, index);
+      };
+    });
+
+    // Swipe support for mobile phones.
+    container.querySelectorAll("[data-gallery]").forEach(gallery => {
+      let startX = 0;
+
+      gallery.addEventListener("touchstart", e => {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      gallery.addEventListener("touchend", e => {
+        const endX = e.changedTouches[0].screenX;
+        const distance = endX - startX;
+
+        if (Math.abs(distance) > 40) {
+          changeSlide(
+            gallery.dataset.gallery,
+            distance < 0 ? 1 : -1
+          );
+        }
+      }, { passive: true });
+    });
   });
+}
+
+function changeSlide(id, direction) {
+  const p = products.find(x => x.id === id);
+
+  if (!p) return;
+
+  const images = getProductImages(p);
+
+  if (images.length < 2) return;
+
+  const current = galleryIndexes.get(id) || 0;
+  const next = (current + direction + images.length) % images.length;
+
+  showSlide(id, next);
+}
+
+function showSlide(id, index) {
+  const p = products.find(x => x.id === id);
+
+  if (!p) return;
+
+  const images = getProductImages(p);
+
+  if (!images.length) return;
+
+  const next = Math.max(0, Math.min(index, images.length - 1));
+
+  galleryIndexes.set(id, next);
+
+  const image = document.querySelector(
+    `[data-gallery-image="${id}"]`
+  );
+
+  if (image) {
+    image.src = images[next];
+  }
+
+  const count = document.querySelector(
+    `[data-gallery-count="${id}"]`
+  );
+
+  if (count) {
+    count.textContent = `${next + 1} / ${images.length}`;
+  }
+
+  const dots = document.querySelector(
+    `[data-gallery-dots="${id}"]`
+  );
+
+  if (dots) {
+    dots.querySelectorAll("[data-slide-to]").forEach(dot => {
+      const active = Number(dot.dataset.slideTo) === next;
+      dot.style.background = active ? "#c8a45d" : "#888";
+    });
+  }
 }
 
 function esc(v) {
@@ -335,4 +575,3 @@ $("#checkout-form").onsubmit = async e => {
 $("#year").textContent = new Date().getFullYear();
 
 loadProducts();
-
