@@ -7,9 +7,11 @@ const WALLETS = {
   "USDT (ERC20)": "0x581e0fe0558a1e21e71fa6854d6d76a763571965"
 };
 
-let products = [], cart = [];
+let products = [];
+let cart = [];
 
 const $ = s => document.querySelector(s);
+
 const money = n => new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD"
@@ -17,27 +19,40 @@ const money = n => new Intl.NumberFormat("en-US", {
 
 const sections = {
   "Fan Cards": "fan-cards",
+  "Men's Collection": "mens-collection",
   "Personal Collection": "personal-collection",
   "Golf Equipment": "golf-equipment",
+  "Adult Lifestyle": "adult-lifestyle",
   "Golf Wardrobe": "golf-wardrobe"
 };
 
 async function loadProducts() {
   try {
     const r = await fetch("/.netlify/functions/shop-data");
+
     if (!r.ok) throw new Error("Shop data unavailable");
+
     const d = await r.json();
     products = d.products || [];
+
   } catch (error) {
     try {
       const r = await fetch("/products.json");
+
       if (!r.ok) throw new Error("Catalogue unavailable");
+
       products = await r.json();
+
     } catch (fallbackError) {
       Object.values(sections).forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.innerHTML = "<p class='muted'>Collection temporarily unavailable.</p>";
+
+        if (el) {
+          el.innerHTML =
+            "<p class='muted'>Collection temporarily unavailable.</p>";
+        }
       });
+
       return;
     }
   }
@@ -48,6 +63,7 @@ async function loadProducts() {
 function renderProducts() {
   Object.entries(sections).forEach(([category, elementId]) => {
     const container = document.getElementById(elementId);
+
     if (!container) return;
 
     const items = products.filter(p =>
@@ -62,12 +78,15 @@ function renderProducts() {
               ? `<img src="${esc(p.image)}" alt="${esc(p.name)}">`
               : "✦"}
           </div>
+
           <div class="product-info">
             <small>${esc(p.category)}</small>
             <h3>${esc(p.name)}</h3>
             <p>${esc(p.description)}</p>
+
             <div class="product-buy">
               <b>${money(Number(p.price))}</b>
+
               <button class="add-button" data-add="${esc(p.id)}">
                 ADD TO BAG
               </button>
@@ -95,11 +114,16 @@ function esc(v) {
 
 function addToCart(id) {
   const p = products.find(x => x.id === id);
+
   if (!p) return;
 
   const item = cart.find(x => x.id === id);
-  if (item) item.quantity++;
-  else cart.push({ id, quantity: 1 });
+
+  if (item) {
+    item.quantity++;
+  } else {
+    cart.push({ id, quantity: 1 });
+  }
 
   renderCart();
   openCart();
@@ -112,10 +136,14 @@ function renderCart() {
   $("#cart-items").innerHTML = cart.length
     ? cart.map(x => {
         const p = products.find(y => y.id === x.id);
+
         return `<div class="cart-row">
           <span>${esc(p?.name)} × ${x.quantity}</span>
-          <span>${money((p?.price || 0) * x.quantity)}
-          <button data-remove="${esc(x.id)}">Remove</button></span>
+
+          <span>
+            ${money((p?.price || 0) * x.quantity)}
+            <button data-remove="${esc(x.id)}">Remove</button>
+          </span>
         </div>`;
       }).join("")
     : "<p class='muted'>Your bag is empty.</p>";
@@ -129,7 +157,9 @@ function renderCart() {
 
   $("#subtotal").textContent = money(
     cart.reduce((s, x) =>
-      s + (products.find(p => p.id === x.id)?.price || 0) * x.quantity, 0)
+      s + (products.find(p => p.id === x.id)?.price || 0) * x.quantity,
+      0
+    )
   );
 }
 
@@ -149,7 +179,9 @@ $("#backdrop").onclick = closeCart;
 
 $("#checkout-open").onclick = () => {
   if (!cart.length) return;
+
   closeCart();
+
   $("#checkout-modal").classList.add("show");
   $("#payment-result").hidden = true;
   $("#checkout-form").hidden = false;
@@ -159,19 +191,22 @@ $("#checkout-close").onclick = () =>
   $("#checkout-modal").classList.remove("show");
 
 $("#checkout-modal").onclick = e => {
-  if (e.target.id === "checkout-modal")
+  if (e.target.id === "checkout-modal") {
     $("#checkout-modal").classList.remove("show");
+  }
 };
 
 $("#checkout-form").onsubmit = async e => {
   e.preventDefault();
 
   $("#checkout-error").textContent = "";
+
   const btn = $("#place-order");
   btn.disabled = true;
   btn.textContent = "Creating order…";
 
   const f = new FormData(e.target);
+
   const customer = {
     name: f.get("name"),
     email: f.get("email"),
@@ -180,17 +215,27 @@ $("#checkout-form").onsubmit = async e => {
     postalCode: f.get("postalCode"),
     country: f.get("country")
   };
+
   const paymentMethod = f.get("paymentMethod");
 
   try {
     const r = await fetch("/.netlify/functions/create-order", {
       method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ customer, paymentMethod, items: cart })
+      headers: {
+        "content-type": "application/json"
+      },
+      body: JSON.stringify({
+        customer,
+        paymentMethod,
+        items: cart
+      })
     });
 
     const data = await r.json();
-    if (!r.ok) throw new Error(data.error || "Could not create order");
+
+    if (!r.ok) {
+      throw new Error(data.error || "Could not create order");
+    }
 
     const total = money(data.total);
     const id = data.orderId;
@@ -198,53 +243,89 @@ $("#checkout-form").onsubmit = async e => {
     $("#checkout-form").hidden = true;
     $("#payment-result").hidden = false;
 
-    let html = `<h3>Order ${esc(id)} created</h3>
-      <p class="fine">Order total: <b>${total}</b>.
-      Your order is pending payment verification.</p>`;
+    let html = `
+      <h3>Order ${esc(id)} created</h3>
+
+      <p class="fine">
+        Order total: <b>${total}</b>.
+        Your order is pending payment verification.
+      </p>
+    `;
 
     if (WALLETS[paymentMethod]) {
-      html += `<div class="payment-box">
-        <p><b>${esc(paymentMethod)} payment address</b></p>
-        <code>${esc(WALLETS[paymentMethod])}</code><br>
-        <button class="add-button" id="copy-wallet">COPY ADDRESS</button>
-        <p class="fine">Send only ${esc(paymentMethod)} on the selected network.
-        Contact the shop on Telegram with order ${esc(id)} to confirm the
-        amount and payment. Do not send funds until you have confirmed the
-        final amount and network with the seller.</p>
+      html += `
+        <div class="payment-box">
+          <p><b>${esc(paymentMethod)} payment address</b></p>
+
+          <code>${esc(WALLETS[paymentMethod])}</code><br>
+
+          <button class="add-button" id="copy-wallet">
+            COPY ADDRESS
+          </button>
+
+          <p class="fine">
+            Send only ${esc(paymentMethod)} on the selected network.
+            Contact the shop on Telegram with order ${esc(id)} to confirm
+            the amount and payment. Do not send funds until you have
+            confirmed the final amount and network with the seller.
+          </p>
+
+          <a class="gold-button full"
+            href="${TELEGRAM}?text=${encodeURIComponent(
+              "Hello, I placed order " + id + " for " + total +
+              " using " + paymentMethod +
+              ". Please confirm payment instructions."
+            )}"
+            target="_blank"
+            rel="noopener">
+            CONTACT SHOP ON TELEGRAM
+          </a>
+        </div>
+      `;
+    } else {
+      html += `
+        <p>
+          Please continue to Telegram to arrange
+          ${esc(paymentMethod)} payment and reference order
+          <b>${esc(id)}</b>.
+        </p>
+
         <a class="gold-button full"
           href="${TELEGRAM}?text=${encodeURIComponent(
             "Hello, I placed order " + id + " for " + total +
-            " using " + paymentMethod + ". Please confirm payment instructions."
+            ". I would like to arrange " + paymentMethod + " payment."
           )}"
-          target="_blank" rel="noopener">CONTACT SHOP ON TELEGRAM</a>
-      </div>`;
-    } else {
-      html += `<p>Please continue to Telegram to arrange
-        ${esc(paymentMethod)} payment and reference order <b>${esc(id)}</b>.</p>
-        <a class="gold-button full"
-        href="${TELEGRAM}?text=${encodeURIComponent(
-          "Hello, I placed order " + id + " for " + total +
-          ". I would like to arrange " + paymentMethod + " payment."
-        )}"
-        target="_blank" rel="noopener">CONTINUE TO TELEGRAM</a>`;
+          target="_blank"
+          rel="noopener">
+          CONTINUE TO TELEGRAM
+        </a>
+      `;
     }
 
-    html += `<p class="fine">A payment is not confirmed until the shop
-      verifies receipt. Keep your order reference.</p>`;
+    html += `
+      <p class="fine">
+        A payment is not confirmed until the shop verifies receipt.
+        Keep your order reference.
+      </p>
+    `;
 
     $("#payment-result").innerHTML = html;
 
     const copy = $("#copy-wallet");
-    if (copy) copy.onclick = async () => {
-      await navigator.clipboard.writeText(WALLETS[paymentMethod]);
-      copy.textContent = "COPIED";
-    };
+
+    if (copy) {
+      copy.onclick = async () => {
+        await navigator.clipboard.writeText(WALLETS[paymentMethod]);
+        copy.textContent = "COPIED";
+      };
+    }
 
     cart = [];
     renderCart();
 
   } catch (err) {
     $("#checkout-error").textContent = err.message;
+
   } finally {
     btn.disabled = false;
     btn.textContent = "Place order";
@@ -252,4 +333,6 @@ $("#checkout-form").onsubmit = async e => {
 };
 
 $("#year").textContent = new Date().getFullYear();
+
 loadProducts();
+
