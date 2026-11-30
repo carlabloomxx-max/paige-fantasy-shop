@@ -1,77 +1,271 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909"><title>Paige Spiranac Fantasy Shop</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Paige Spiranac Fantasy Shop</title>
 <link rel="stylesheet" href="/styles.css">
+<style>
+.age-gate {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#090909;
+  color:#f5f0e6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  text-align:center;
+}
+.age-gate[hidden] {display:none}
+.age-gate-content {max-width:440px;width:100%}
+.age-gate h1 {font-size:90px;color:#c9a45c;margin:15px 0}
+.age-gate h2 {margin:10px 0 20px}
+.age-gate p {line-height:1.7;color:#c9c2b5}
+.age-exit {
+  display:block;
+  margin:18px auto;
+  background:transparent;
+  border:1px solid #777;
+  color:#eee;
+  padding:12px 24px;
+  cursor:pointer;
+}
+#adult-lifestyle[hidden] {display:none}
+#adult-lifestyle-section .collection-heading {position:relative}
+</style>
 </head>
+
 <body>
-<header class="topbar"><a class="brand" href="/">PAIGE SPIRANAC <span>FANTASY SHOP</span></a><nav><a href="#shop">Shop</a><a href="#about">About</a><button class="cart-button" id="cart-open">Bag <b id="cart-count">0</b></button></nav></header>
+
+<header class="topbar">
+<a class="brand" href="/">PAIGE SPIRANAC <span>FANTASY SHOP</span></a>
+<nav>
+<a href="#shop">Shop</a>
+<a href="#about">About</a>
+<button class="cart-button" id="cart-open">Bag <b id="cart-count">0</b></button>
+</nav>
+</header>
+
 <main>
+
 <section class="hero">
-  <div class="hero-copy"><p class="eyebrow">THE EXCLUSIVE COLLECTION</p><h1>A little closer<br><em>to the game.</em></h1><p>Collectible fan cards, golf wardrobe finds and selected personal merchandise.</p><a class="gold-button" href="#shop">Explore the shop</a></div>
-  <div class="hero-art"><div class="hero-frame"><span>LIMITED<br>COLLECTION</span><div class="ornament">✦</div><small>FAN · STYLE · GOLF</small></div></div>
+<div class="hero-copy">
+<p class="eyebrow">THE EXCLUSIVE COLLECTION</p>
+<h1>A little closer<br><em>to the game.</em></h1>
+<p>Collectible fan cards, golf wardrobe finds and selected merchandise.</p>
+<a class="gold-button" href="#shop">Explore the shop</a>
+</div>
+<div class="hero-art">
+<div class="hero-frame">
+<span>LIMITED<br>COLLECTION</span>
+<div class="ornament">✦</div>
+<small>FAN · STYLE · GOLF</small>
+</div>
+</div>
 </section>
-<section class="intro" id="about"><p class="eyebrow">CURATED FOR THE FANS</p><h2>More than merchandise.</h2><p>Discover collectible keepsakes and selected pieces from the golf wardrobe. Product availability, condition and shipping details are shown on each listing.</p></section>
+
+<section class="intro" id="about">
+<p class="eyebrow">CURATED FOR THE FANS</p>
+<h2>More than merchandise.</h2>
+<p>Discover collectible keepsakes, golf equipment, clothing and selected lifestyle products. Product availability, condition and shipping details are shown on each listing.</p>
+</section>
 
 <section class="shop-section" id="shop">
-  <div class="section-head">
-    <div>
-      <p class="eyebrow">THE BOUTIQUE</p>
-      <h2>Shop the collection</h2>
-      <p>Explore each collection below.</p>
-    </div>
-  </div>
 
-  <div class="collection-section">
-    <div class="collection-heading">
-      <p class="eyebrow">01 · COLLECTIBLES</p>
-      <h2>Fan Cards</h2>
-    </div>
-    <div class="product-grid" id="fan-cards">
-      <p class="muted">Loading collection…</p>
-    </div>
-  </div>
+<div class="section-head">
+<div>
+<p class="eyebrow">THE BOUTIQUE</p>
+<h2>Shop the collection</h2>
+<p>Explore each collection below.</p>
+</div>
+</div>
 
-  <div class="collection-section">
-    <div class="collection-heading">
-      <p class="eyebrow">02 · PERSONAL EDITION</p>
-      <h2>Personal Collection</h2>
-    </div>
-    <div class="product-grid" id="personal-collection">
-      <p class="muted">Loading collection…</p>
-    </div>
-  </div>
+<div class="collection-section">
+<div class="collection-heading">
+<p class="eyebrow">01 · COLLECTIBLES</p>
+<h2>Fan Cards</h2>
+</div>
+<div class="product-grid" id="fan-cards">
+<p class="muted">Loading collection…</p>
+</div>
+</div>
 
-  <div class="collection-section">
-    <div class="collection-heading">
-      <p class="eyebrow">03 · ON THE COURSE</p>
-      <h2>Golf Equipment</h2>
-    </div>
-    <div class="product-grid" id="golf-equipment">
-      <p class="muted">Loading collection…</p>
-    </div>
-  </div>
+<div class="collection-section">
+<div class="collection-heading">
+<p class="eyebrow">02 · MEN'S GOLF</p>
+<h2>Men's Collection</h2>
+</div>
+<div class="product-grid" id="mens-collection">
+<p class="muted">Loading collection…</p>
+</div>
+</div>
 
-  <div class="collection-section">
-    <div class="collection-heading">
-      <p class="eyebrow">04 · GOLF STYLE</p>
-      <h2>Golf Wardrobe</h2>
-    </div>
-    <div class="product-grid" id="golf-wardrobe">
-      <p class="muted">Loading collection…</p>
-    </div>
-  </div>
+<div class="collection-section">
+<div class="collection-heading">
+<p class="eyebrow">03 · PERSONAL EDITION</p>
+<h2>Personal Collection</h2>
+</div>
+<div class="product-grid" id="personal-collection">
+<p class="muted">Loading collection…</p>
+</div>
+</div>
+
+<div class="collection-section">
+<div class="collection-heading">
+<p class="eyebrow">04 · ON THE COURSE</p>
+<h2>Golf Equipment</h2>
+</div>
+<div class="product-grid" id="golf-equipment">
+<p class="muted">Loading collection…</p>
+</div>
+</div>
+
+<div class="collection-section" id="adult-lifestyle-section">
+<div class="collection-heading">
+<p class="eyebrow">05 · AGE RESTRICTED · 18+</p>
+<h2>Adult Lifestyle</h2>
+<p>Adult wellness and lifestyle products.</p>
+<button class="gold-button" id="adult-access-open">Enter 18+ Collection</button>
+</div>
+<div class="product-grid" id="adult-lifestyle" hidden>
+<p class="muted">Loading collection…</p>
+</div>
+</div>
+
+<div class="collection-section">
+<div class="collection-heading">
+<p class="eyebrow">06 · GOLF STYLE</p>
+<h2>Golf Wardrobe</h2>
+</div>
+<div class="product-grid" id="golf-wardrobe">
+<p class="muted">Loading collection…</p>
+</div>
+</div>
+
 </section>
 
-<section class="shipping"><div><p class="eyebrow">WORLDWIDE DELIVERY</p><h2>From our collection<br>to your doorstep.</h2></div><p>International shipping is available where permitted. Shipping cost, delivery estimates and any customs duties will be confirmed before dispatch.</p></section>
+<section class="shipping">
+<div>
+<p class="eyebrow">WORLDWIDE DELIVERY</p>
+<h2>From our collection<br>to your doorstep.</h2>
+</div>
+<p>International shipping is available where permitted. Shipping cost, delivery estimates and any customs duties will be confirmed before dispatch.</p>
+</section>
+
 </main>
-<footer><div class="brand">PAIGE SPIRANAC <span>FANTASY SHOP</span></div><p>© <span id="year"></span> Fantasy Shop. All rights reserved.</p><p class="fine">Use of names, images and personal-ownership claims requires valid authorization. Product availability and destination restrictions apply.</p><a href="/admin.html">Admin</a></footer>
-<div class="drawer-backdrop" id="backdrop"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h2>Your bag</h2><button id="cart-close" class="icon-button">✕</button></div><div id="cart-items"></div><div class="drawer-bottom"><div class="total"><span>Subtotal</span><b id="subtotal">$0.00</b></div><button class="gold-button full" id="checkout-open">Continue to checkout</button></div></aside>
-<div class="modal-backdrop" id="checkout-modal"><section class="modal"><button class="icon-button modal-close" id="checkout-close">✕</button><p class="eyebrow">SECURE ORDER REQUEST</p><h2>Checkout</h2><form id="checkout-form">
-<div class="form-grid"><label>Full name<input name="name" required maxlength="100"></label><label>Email<input name="email" type="email" required maxlength="160"></label><label class="wide">Street address<input name="address" required maxlength="300"></label><label>City<input name="city" maxlength="100"></label><label>Postal code<input name="postalCode" maxlength="40"></label><label class="wide">Country<input name="country" required maxlength="100"></label></div>
-<label>Payment method<select name="paymentMethod" required><option value="">Choose payment method</option><option>PayPal</option><option>Cash App</option><option>Zelle</option><option>Bitcoin (BTC)</option><option>USDT (TRC20)</option><option>USDT (ERC20)</option></select></label>
+
+<footer>
+<div class="brand">PAIGE SPIRANAC <span>FANTASY SHOP</span></div>
+<p>© <span id="year"></span> Fantasy Shop. All rights reserved.</p>
+<p class="fine">Independent fan merchandise shop. Not affiliated with or endorsed by Paige Spiranac unless separately authorized. Product availability and destination restrictions apply.</p>
+<a href="/admin.html">Admin</a>
+</footer>
+
+<div class="drawer-backdrop" id="backdrop"></div>
+
+<aside class="drawer" id="drawer">
+<div class="drawer-head">
+<h2>Your bag</h2>
+<button id="cart-close" class="icon-button">✕</button>
+</div>
+<div id="cart-items"></div>
+<div class="drawer-bottom">
+<div class="total"><span>Subtotal</span><b id="subtotal">$0.00</b></div>
+<button class="gold-button full" id="checkout-open">Continue to checkout</button>
+</div>
+</aside>
+
+<div class="modal-backdrop" id="checkout-modal">
+<section class="modal">
+<button class="icon-button modal-close" id="checkout-close">✕</button>
+<p class="eyebrow">SECURE ORDER REQUEST</p>
+<h2>Checkout</h2>
+
+<form id="checkout-form">
+<div class="form-grid">
+<label>Full name<input name="name" required maxlength="100"></label>
+<label>Email<input name="email" type="email" required maxlength="160"></label>
+<label class="wide">Street address<input name="address" required maxlength="300"></label>
+<label>City<input name="city" maxlength="100"></label>
+<label>Postal code<input name="postalCode" maxlength="40"></label>
+<label class="wide">Country<input name="country" required maxlength="100"></label>
+</div>
+
+<label>Payment method
+<select name="paymentMethod" required>
+<option value="">Choose payment method</option>
+<option>PayPal</option>
+<option>Cash App</option>
+<option>Zelle</option>
+<option>Bitcoin (BTC)</option>
+<option>USDT (TRC20)</option>
+<option>USDT (ERC20)</option>
+</select>
+</label>
+
 <p class="fine">For PayPal, Cash App and Zelle, you'll be redirected to Telegram with your order reference. For crypto, wallet instructions will be shown after placing your order. Orders remain pending until payment is verified.</p>
-<button class="gold-button full" type="submit" id="place-order">Place order</button><p id="checkout-error" class="error"></p></form><div id="payment-result" hidden></div></section></div>
+
+<button class="gold-button full" type="submit" id="place-order">Place order</button>
+<p id="checkout-error" class="error"></p>
+</form>
+
+<div id="payment-result" hidden></div>
+</section>
+</div>
+
+<div class="age-gate" id="adult-age-gate" hidden>
+<div class="age-gate-content">
+<p class="eyebrow">RESTRICTED ACCESS</p>
+<h1>18+</h1>
+<h2>Adult Lifestyle Collection</h2>
+<p>This collection is intended exclusively for adults who meet the legal age requirement in their location.</p>
+<button class="gold-button full" id="adult-age-confirm">I AM 18 OR OLDER</button>
+<button class="age-exit" id="adult-age-exit">I AM UNDER 18</button>
+<p class="fine">By continuing, you confirm that you meet the applicable legal age requirement.</p>
+</div>
+</div>
+
 <script src="/app.js"></script>
-</body></html>
+
+<script>
+(() => {
+  const gate = document.getElementById("adult-age-gate");
+  const section = document.getElementById("adult-lifestyle-section");
+  const grid = document.getElementById("adult-lifestyle");
+  const open = document.getElementById("adult-access-open");
+  const confirm = document.getElementById("adult-age-confirm");
+  const exit = document.getElementById("adult-age-exit");
+
+  let verified = false;
+
+  open.addEventListener("click", () => {
+    if (verified) {
+      grid.hidden = false;
+      open.hidden = true;
+      section.scrollIntoView({behavior:"smooth"});
+    } else {
+      gate.hidden = false;
+    }
+  });
+
+  confirm.addEventListener("click", () => {
+    verified = true;
+    gate.hidden = true;
+    grid.hidden = false;
+    open.hidden = true;
+    grid.scrollIntoView({behavior:"smooth"});
+  });
+
+  exit.addEventListener("click", () => {
+    gate.hidden = true;
+    section.scrollIntoView({behavior:"smooth"});
+  });
+})();
+</script>
+
+</body>
+</html>
